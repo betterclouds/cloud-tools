@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello Cloud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="brand">
+          <span class="brand-icon">☁️</span>
+          <h1>Hello Cloud</h1>
+        </div>
+        <p class="tagline">Your AWS environment is alive and reachable.</p>
+        <div id="connection-badge" class="badge badge-connected">
+          <span class="badge-dot"></span>
+          Connected to AWS
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="section-header">
+        <h2>Fun Facts</h2>
+        <div class="refresh-row">
+          <span id="last-updated" class="last-updated">—</span>
+          <button id="refresh-btn" class="refresh-btn" type="button">Refresh</button>
+        </div>
+      </div>
+
+      <section class="facts-grid" id="facts-grid">
+        <div class="fact-card" data-key="server_ip">
+          <div class="fact-icon">🖥️</div>
+          <div class="fact-label">Server IP</div>
+          <div class="fact-value" data-field="server_ip">Loading…</div>
+        </div>
+        <div class="fact-card" data-key="region">
+          <div class="fact-icon">🌎</div>
+          <div class="fact-label">Region</div>
+          <div class="fact-value" data-field="region">Loading…</div>
+        </div>
+        <div class="fact-card" data-key="your_ip">
+          <div class="fact-icon">📡</div>
+          <div class="fact-label">Your IP</div>
+          <div class="fact-value" data-field="your_ip">Loading…</div>
+        </div>
+        <div class="fact-card" data-key="hostname">
+          <div class="fact-icon">🏷️</div>
+          <div class="fact-label">Hostname</div>
+          <div class="fact-value" data-field="hostname">Loading…</div>
+        </div>
+        <div class="fact-card" data-key="instance_id">
+          <div class="fact-icon">🧩</div>
+          <div class="fact-label">Instance ID</div>
+          <div class="fact-value" data-field="instance_id">Loading…</div>
+        </div>
+        <div class="fact-card" data-key="latency">
+          <div class="fact-icon">⚡</div>
+          <div class="fact-label">Latency (round-trip)</div>
+          <div class="fact-value" data-field="latency">Loading…</div>
+        </div>
+      </section>
+
+      <p class="note">
+        Latency is measured as the full browser-to-server round-trip time for the status request,
+        not isolated network latency. Server-side processing time is shown separately below.
+      </p>
+      <p class="note" id="server-processing-note"></p>
+    </main>
+
+    <footer class="footer">
+      <span>Hello Cloud — a lightweight smoke test for new AWS environments</span>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

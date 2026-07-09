@@ -1,0 +1,14 @@
+[Unit]
+Description=Hello Cloud - AWS environment smoke test dashboard
+After=network.target
+
+[Service]
+Type=simple
+User=ec2-user
+WorkingDirectory=/opt/cloud-tools/hello-cloud
+ExecStart=/opt/cloud-tools/hello-cloud/venv/bin/gunicorn -w 2 -b 0.0.0.0:8080 app:app
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
